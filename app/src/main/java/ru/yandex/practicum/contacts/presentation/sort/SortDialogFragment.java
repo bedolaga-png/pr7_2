@@ -50,11 +50,11 @@ public class SortDialogFragment extends BaseBottomSheetDialogFragment<SortViewMo
         adapter.setItems(sortTypes);
     }
 
-    private void updateState(SortViewModel.UiState state) {
-        binding.applyButton.setEnabled(state.isApplyEnable);
+    private void updateState(SortUiState state) {
+        binding.applyButton.setEnabled(state.isApplyEnable());
 
-        if (state.newSelectedSortType != null) {
-            getParentFragmentManager().setFragmentResult(REQUEST_KEY, createBundle(state.newSelectedSortType));
+        if (state.getNewSelectedSortType() != null) {
+            getParentFragmentManager().setFragmentResult(REQUEST_KEY, createBundle(state.getNewSelectedSortType()));
             dismiss();
         }
     }
