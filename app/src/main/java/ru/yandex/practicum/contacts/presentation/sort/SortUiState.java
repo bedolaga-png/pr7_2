@@ -1,9 +1,13 @@
 package ru.yandex.practicum.contacts.presentation.sort;
 
+import androidx.annotation.Nullable;
+import ru.yandex.practicum.contacts.presentation.sort.model.SortType;
+
 class SortUiState {
 
     private boolean isApplyEnable = false;
-    private String newSelectedSortType = null;
+    @Nullable
+    private SortType newSelectedSortType = null;
 
     public boolean isApplyEnable() {
         return isApplyEnable;
@@ -13,11 +17,12 @@ class SortUiState {
         isApplyEnable = applyEnable;
     }
 
-    public String getNewSelectedSortType() {
+    @Nullable
+    public SortType getNewSelectedSortType() {
         return newSelectedSortType;
     }
 
-    public void setNewSelectedSortType(String newSelectedSortType) {
+    public void setNewSelectedSortType(@Nullable SortType newSelectedSortType) {
         this.newSelectedSortType = newSelectedSortType;
     }
 }
