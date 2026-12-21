@@ -13,9 +13,11 @@ import ru.yandex.practicum.contacts.presentation.sort.model.SortType;
 
 public class SortViewModel extends BaseBottomSheetViewModel {
 
-    private final UiState uiState = new UiState();
+    private final SortUiState uiState = new SortUiState();
+
     private final MutableLiveData<List<SortTypeUI>> sortTypesLiveDate = new MutableLiveData<>();
-    private final MutableLiveData<UiState> uiStateLiveDate = new MutableLiveData<>();
+    private final MutableLiveData<SortUiState> uiStateLiveDate = new MutableLiveData<>();
+
 
     private SortType defaultSortType;
     private SortType selectedSortType;
@@ -29,15 +31,17 @@ public class SortViewModel extends BaseBottomSheetViewModel {
 
     public void onSortTypeItemClick(SortTypeUI sortType) {
         selectedSortType = sortType.getSortType();
-        updateSortTypes();
+        updateSortTypes();    
         updateUiState();
     }
 
-    @Override
+
+       @Override
     public void onApplyClick() {
-        uiState.newSelectedSortType = selectedSortType;
+        uiState.setNewSelectedSortType(selectedSortType);
         updateUiState();
     }
+
 
     @Override
     public void onResetClick() {
